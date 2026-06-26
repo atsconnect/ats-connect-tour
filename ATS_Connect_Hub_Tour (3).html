@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS Connect — How to Use the Hub</title>
+<style>
+  :root{
+    --ats-red:#CC2229; --ats-red-dark:#A41B21;
+    --nav-1:#1f4a86; --nav-2:#4a86c8;
+    --page:#0a1428; --panel:#ffffff;
+    --ink:#1f2933; --ink-soft:#5a6b7d; --line:#e3e7ec;
+    --sky:#4d8ac9; --sky-soft:#8fb8e0; --gold:#d9a441; --kudos:#1a2848;
+    --shadow:0 1px 3px rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.22);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);background:radial-gradient(1200px 600px at 50% -10%,#eef2f7 0%,#e6ebf1 60%);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+  .frame{max-width:1120px;margin:22px auto;padding:0 16px 64px}
+  .browser{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f1f3f6;border-bottom:1px solid var(--line)}
+  .dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ec6a5e}.dot.y{background:#f4bf4f}.dot.g{background:#61c454}
+  .url{flex:1;margin-left:10px;font-size:12.5px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .suite{display:flex;align-items:center;gap:9px;padding:7px 18px;border-bottom:1px solid #eef1f4;background:#fff}
+  .suite .lg{width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#2f6db5 0 52%,#0f2549 53%);box-shadow:inset 0 0 0 2px #fff}
+  .suite .nm{font-size:13px;font-weight:600;color:#2c3e54}
+
+  .topbar{background:linear-gradient(90deg,var(--nav-1),var(--nav-2));color:#fff;display:flex;align-items:center;gap:8px;padding:0 18px;min-height:74px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;padding-right:10px}
+  .brand .badge{width:50px;height:50px;border-radius:8px;background:#0c1c38;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.5px;position:relative}
+  .brand .badge i{position:absolute;width:36px;height:36px;border-radius:50%;border:2px solid #3b86d6}
+  .brand .badge b{position:relative;z-index:2;color:#fff}
+  .brand .badge em{position:absolute;width:7px;height:14px;background:var(--ats-red);left:50%;top:8px;transform:translateX(-50%) rotate(12deg);border-radius:2px;z-index:1;opacity:.9}
+  .brand .title{font-size:22px;font-weight:800;letter-spacing:.3px}
+  nav.mainnav{display:flex;flex-wrap:wrap;align-items:center;gap:2px;flex:1;margin-left:6px}
+  .navitem{position:relative;color:#fff;font-size:14px;font-weight:600;padding:9px 12px;border-radius:6px;cursor:pointer;border:none;background:transparent;font-family:inherit;display:flex;align-items:center;gap:6px}
+  .navitem:hover{background:rgba(255,255,255,.16)}
+  .navitem.active{box-shadow:inset 0 -2px 0 #fff}
+  .navitem .caret{font-size:9px;opacity:.9;transform:translateY(1px)}
+  .navtip{position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:248px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:11px 13px;font-size:12.5px;line-height:1.5;font-weight:400;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.16s ease}
+  .navtip b{color:var(--nav-2)}
+  .navitem:hover .navtip{opacity:1;visibility:visible;transform:translateY(0)}
+
+  .page{background:var(--page);padding-bottom:32px}
+  .hero{position:relative;min-height:314px;color:#fff;padding:48px 40px;overflow:hidden;background:linear-gradient(105deg,#080f22 0%,#0c1a36 45%,#173a64 78%,#225086 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 80% at 86% 22%,rgba(255,165,85,.20),transparent 60%)}
+  .hero::after{content:"";position:absolute;right:0;top:28%;bottom:0;width:42%;background-image:radial-gradient(rgba(255,205,135,.55) 1px,transparent 1.5px);background-size:15px 15px;opacity:.45;-webkit-mask:linear-gradient(180deg,transparent,#000 45%);mask:linear-gradient(180deg,transparent,#000 45%)}
+  .hero .inner{position:relative;z-index:2}
+  .hero .eyebrow{font-size:15px;letter-spacing:5px;font-weight:700;color:#bcd2ee}
+  .hero .big{font-style:italic;font-weight:800;font-size:62px;line-height:.9;color:#3b86d6;margin:8px 0 0}
+  .hero .big span{display:block;font-style:normal;font-family:Georgia,"Times New Roman",serif;color:#fff;letter-spacing:4px;font-weight:600}
+  .hero .tag{margin:20px 0 0;font-size:15px;color:#dce7f3;max-width:470px}
+  .anniv{position:absolute;right:36px;top:42px;z-index:3;border:1.5px solid rgba(120,170,225,.55);border-radius:10px;padding:14px 20px;text-align:center;background:rgba(8,16,36,.4)}
+  .anniv small{display:block;font-size:10px;letter-spacing:2px;color:#bcd2ee}
+  .anniv .n{font-size:44px;font-weight:800;color:#3b86d6;line-height:1}
+  .anniv .y{font-size:14px;letter-spacing:3px;color:#fff}
+  .anniv .sub{font-size:10px;font-style:italic;color:#e7b9bb;margin-top:7px;line-height:1.3}
+  .anniv .d{font-size:11px;color:var(--gold);margin-top:5px}
+  @media(max-width:720px){.anniv{display:none}.hero .big{font-size:42px}}
+
+  .body{padding:28px 32px 0}
+  .blockttl{color:var(--sky);font-size:22px;font-weight:700;margin:0 0 18px}
+
+  .tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;margin-bottom:38px}
+  .tile{background:#fff;border-radius:4px;padding:18px 8px;text-align:center;cursor:pointer;transition:.15s ease;min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+  .tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .tile .ic{color:var(--nav-2);width:30px;height:30px}
+  .tile .ic svg{width:30px;height:30px}
+  .tile .lbl{font-size:12.5px;font-weight:600;color:var(--nav-2);line-height:1.25}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-bottom:36px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}}
+  .colttl{color:var(--sky);font-size:19px;font-weight:700;margin:0 0 14px}
+  .story{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .story .thumb{width:78px;height:54px;border-radius:3px;flex:none;background:linear-gradient(135deg,#33476a,#1a2a47)}
+  .story h4{margin:0 0 5px;font-size:14px;color:#fff;line-height:1.25;font-weight:700}
+  .story .meta{font-size:11.5px;color:#9fb3cc}
+  .story .views{font-size:11px;color:#7e93ad;margin-top:3px}
+  .evt{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .evt .cal{width:48px;height:48px;border-radius:5px;flex:none;display:flex;flex-direction:column;overflow:hidden;text-align:center;background:#16294a}
+  .evt .cal .m{background:var(--ats-red);color:#fff;font-size:8px;font-weight:700;padding:2px 0;letter-spacing:1px}
+  .evt .cal .day{flex:1;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+  .evt h4{margin:0;font-size:13.5px;color:#fff;line-height:1.3;font-weight:700}
+  .evt .when{font-size:11.5px;color:#9fb3cc;margin-top:3px}
+
+  .recogwrap{background:#fff;border-radius:6px;padding:24px;margin-bottom:8px}
+  .kudos-row{display:flex;gap:18px;overflow-x:auto;padding-bottom:6px}
+  .kudos{flex:0 0 256px;background:var(--kudos);border-top:4px solid var(--gold);border-radius:6px 6px 8px 8px;padding:18px 20px 28px;text-align:center;color:#fff}
+  .kudos .k{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--gold)}
+  .kudos .nm{font-size:19px;font-weight:800;margin:9px 0 2px}
+  .kudos .dept{font-size:12.5px;color:var(--sky-soft)}
+  .kudos .msg{font-size:13px;color:#dbe6f3;margin-top:13px;line-height:1.45}
+
+  .launch{max-width:1120px;margin:0 auto 16px;padding:0 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .launch .pill{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:var(--shadow)}
+  .launch .pill p{margin:0;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .launch .pill small{display:block;font-weight:400;color:var(--ink-soft);font-size:12px}
+  .btn{font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:10px 18px;transition:.15s ease}
+  .btn.primary{background:var(--ats-red);color:#fff}.btn.primary:hover{background:var(--ats-red-dark)}
+  .btn.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}.btn.ghost:hover{background:#fff;color:var(--ink)}
+
+  #blocker{position:fixed;inset:0;z-index:900;display:none}
+  #spot{position:absolute;z-index:901;border-radius:10px;pointer-events:none;box-shadow:0 0 0 9999px rgba(5,10,22,.80),0 0 0 3px var(--ats-red),0 0 0 6px rgba(204,34,41,.28);transition:all .32s cubic-bezier(.4,0,.2,1);display:none}
+  #tip{position:absolute;z-index:903;width:336px;max-width:calc(100vw - 28px);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.42);padding:18px;display:none}
+  #tip .step{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ats-red)}
+  #tip h3{margin:6px 0 7px;font-size:17px;line-height:1.25}
+  #tip p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+  #tip .foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:150px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#d6dbe2;transition:.2s}.dots i.on{background:var(--ats-red);transform:scale(1.25)}
+  #tip .nav{display:flex;gap:8px}
+  .tbtn{font-family:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-soft)}
+  .tbtn:hover{background:#f6f8fa;color:var(--ink)}
+  .tbtn.go{background:var(--ats-red);color:#fff;border-color:var(--ats-red)}.tbtn.go:hover{background:var(--ats-red-dark)}
+  #tip .skip{position:absolute;top:13px;right:14px;border:none;background:none;color:#aab4bf;font-size:18px;cursor:pointer;line-height:1;padding:2px 4px}#tip .skip:hover{color:var(--ink)}
+  #tip .arrow{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+  #tip.center{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:390px}
+  #tip.center .arrow{display:none}#tip.center .emoji{font-size:30px;margin-bottom:4px}
+  .checklist{margin:12px 0 2px;padding:0;list-style:none}
+  .checklist li{display:flex;gap:9px;font-size:13px;color:var(--ink);padding:5px 0;line-height:1.4}
+  .checklist .tick{color:#2e7d52;font-weight:800}
+  @media(prefers-reduced-motion:reduce){#spot,.tile{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="launch">
+  <div class="pill"><div><p>New to ATS Connect?</p><small>Take the 2-minute guided tour of your hub.</small></div>
+    <button class="btn primary" onclick="startTour()">Start the tour</button></div>
+  <button class="btn ghost" onclick="startTour()">Replay tour</button>
+</div>
+
+<div class="frame">
+  <div class="browser">
+    <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="url">atsairsj.sharepoint.com/sites/ATSConnect</span></div>
+
+    <div class="suite"><span class="nm">ATS Connect</span></div>
+
+    <div class="topbar" id="topbar">
+      <div class="brand"><span class="title">ATS Connect</span></div>
+      <nav class="mainnav" id="mainnav">
+        <button class="navitem" data-nav="home">Home
+          <span class="navtip"><b>Home</b> — the main page you're on now. The ATS logo on the left brings you back here from anywhere.</span></button>
+        <button class="navitem" data-nav="about">About Us
+          <span class="navtip"><b>About Us</b> — who we are, our leadership, and the One ATS story.</span></button>
+        <button class="navitem" data-nav="resources">Resources <span class="caret">▼</span>
+          <span class="navtip"><b>Resources</b> — department landing pages, company policy, the employee handbook, drug &amp; alcohol policy, union pages, and policies &amp; procedures.</span></button>
+        <button class="navitem" data-nav="training">Training <span class="caret">▼</span>
+          <span class="navtip"><b>Training</b> — training materials and courses to help you get up to speed.</span></button>
+        <button class="navitem" data-nav="safety">Safety <span class="caret">▼</span>
+          <span class="navtip"><b>Safety</b> — ATS safety standards and emergency information.</span></button>
+        <button class="navitem" data-nav="cares">ATS Cares <span class="caret">▼</span>
+          <span class="navtip"><b>ATS Cares</b> — our philanthropic arm: current initiatives, impact stories, and ways to get involved.</span></button>
+        <button class="navitem" data-nav="directory">Directory <span class="caret">▼</span>
+          <span class="navtip"><b>Directory</b> — company FAQs and the employee directory.</span></button>
+      </nav>
+    </div>
+
+    <div class="page">
+      <div class="hero" id="hero">
+        <div class="inner">
+          <div class="eyebrow">WELCOME TO</div>
+          <div class="big">ATS<span>CONNECT</span></div>
+          <p class="tag">Your hub for communication, community, training, and everyday operations.</p>
+        </div>
+        <div class="anniv"><small>CELEBRATING</small><div class="n">40</div><div class="y">YEARS</div>
+          <div class="sub">Service and Quality<br>Unmatched</div><div class="d">1984–2026</div></div>
+      </div>
+
+      <div class="body">
+        <h2 class="blockttl" id="ql">Quick Links</h2>
+        <div class="tiles" id="tiles">
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L12 16.77l-5.2 2.73.99-5.78-4.21-4.1 5.82-.85z"/></svg></span><div class="lbl">Submit Kudos!</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 2.6v5.4c0 4.3-2.9 7.4-7 8.9-4.1-1.5-7-4.6-7-8.9V5.6z"/><path d="M12 8.5v4.2"/><path d="M12 15.6h.01"/></svg></span><div class="lbl">Safety Forms</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><text x="12" y="17.4" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-family="Segoe UI,Arial">$</text></svg></span><div class="lbl">Payroll</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M14.2 9.1c-.5-.8-1.3-1.2-2.2-1.2-1.3 0-2.3.8-2.3 1.9 0 2.6 4.9 1.4 4.9 4 0 1.2-1.1 2-2.6 2-1 0-1.9-.4-2.4-1.2"/><path d="M12 6.4v11.2"/></svg></span><div class="lbl">Expense Request</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 16.6a2 2 0 0 1 2-2h11"/><path d="M9 8.6h6M9 11.6h4"/></svg></span><div class="lbl">Employee Handbook</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15.6 7.4a3.5 3.5 0 0 1-4.7 4.7L6 17l-1.6-1.6 4.9-4.9a3.5 3.5 0 0 1 4.7-4.7l-2.2 2.2 1.6 1.6z"/></svg></span><div class="lbl">BuildOps</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4l9 4V6z"/><path d="M13 8.4a3.6 3.6 0 0 1 0 7.2"/><path d="M5.5 14v2.6a1.5 1.5 0 0 0 3 0V15"/></svg></span><div class="lbl">Suggestions</div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><path d="M3.8 19c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2"/><path d="M16.2 7.6a3 3 0 0 1 0 5.8"/><path d="M20.2 19c0-2-1-3.8-2.7-4.8"/></svg></span><div class="lbl">Employee Directory</div></div>
+        </div>
+
+        <div class="cols" id="cols">
+          <div>
+            <h3 class="colttl">COO Corner</h3>
+            <div class="story"><div class="thumb"></div><div><h4>COO Corner: Building Momentum Across ATS</h4><div class="meta">Mike Potts · June 12</div><div class="views">14 views</div></div></div>
+            <div class="story"><div class="thumb"></div><div><h4>COO Corner: Survey Feedback and Next Steps</h4><div class="meta">Mike Potts · June 2</div><div class="views">31 views</div></div></div>
+          </div>
+          <div>
+            <h3 class="colttl">Company Highlights</h3>
+            <div class="story"><div class="thumb"></div><div><h4>Happy Cinco de Mayo from ATS!</h4><div class="meta">Laura Long · May 17</div><div class="views">3 views</div></div></div>
+            <div class="story"><div class="thumb"></div><div><h4>Welcome to our newest field technicians</h4><div class="meta">Laura Long · May 9</div><div class="views">22 views</div></div></div>
+          </div>
+          <div id="events">
+            <h3 class="colttl">Upcoming Events</h3>
+            <div class="evt"><div class="cal"><div class="m">JUL</div><div class="day">3</div></div><div><h4>Independence Day</h4><div class="when">Fri, Jul 3 · All day</div></div></div>
+            <div class="evt"><div class="cal"><div class="m">JUL</div><div class="day">25</div></div><div><h4>Employee Appreciation — SJ Giants Game</h4><div class="when">Sat, Jul 25 · All day</div></div></div>
+            <div class="evt"><div class="cal"><div class="m">JUL</div><div class="day">30</div></div><div><h4>National Intern Day!</h4><div class="when">Thu, Jul 30 · All day</div></div></div>
+          </div>
+        </div>
+
+        <h2 class="blockttl" id="recogttl">Employee Recognition</h2>
+        <div class="recogwrap" id="recog">
+          <div class="kudos-row">
+            <div class="kudos"><div class="k">KUDOS</div><div class="nm">Kelly Reynolds</div><div class="dept">Service</div><div class="msg">Went above and beyond on the downtown retrofit — the customer asked for her by name.</div></div>
+            <div class="kudos"><div class="k">KUDOS</div><div class="nm">Marcus Lee</div><div class="dept">Warehouse</div><div class="msg">Pulled off a last-minute parts run that saved the whole install schedule.</div></div>
+            <div class="kudos"><div class="k">KUDOS</div><div class="nm">Priya Shah</div><div class="dept">Dispatch</div><div class="msg">Kept three crews on track through a brutal heat-wave week. Total pro.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="blocker"></div>
+<div id="spot"></div>
+<div id="tip"><button class="skip" onclick="endTour()" aria-label="Close tour">✕</button><div class="arrow" id="arrow"></div><div id="tipbody"></div></div>
+
+<script>
+(function(){
+  const steps=[
+    {target:null,kind:"welcome",eyebrow:"Welcome",title:"This is ATS Connect 👋",
+      body:"Your company home base — news, people, policies, and the tools you use daily, all in one place. This 2-minute tour shows you where everything lives. Use Next and Back to move through it."},
+    {target:"#topbar",title:"The blue bar gets you anywhere",
+      body:"This bar sits at the top of every page. The seven menus across it lead to every part of the hub, and the ATS logo on the left always brings you back Home. A ▼ means the menu opens more options when you click it."},
+    {target:'[data-nav="about"]',title:"About Us",
+      body:"Who we are, our leadership team, and the One ATS story. A good first stop if you're new."},
+    {target:'[data-nav="resources"]',title:"Resources — policies & department pages",
+      body:"Open this menu for your department landing pages, company policy, the employee handbook, the drug & alcohol policy, union pages, and policies & procedures. When you need an official document, start here."},
+    {target:'[data-nav="training"]',title:"Training",
+      body:"Training materials and courses for getting up to speed — a good stop when you're new or learning a new system."},
+    {target:'[data-nav="safety"]',title:"Safety — standards & emergencies",
+      body:"ATS safety standards and emergency information: what the expectations are and what to do if something goes wrong. (Need a safety form? That's the Safety Forms tile in Quick Links below.)"},
+    {target:'[data-nav="cares"]',place:"left",title:"ATS Cares — our philanthropic arm",
+      body:"This is where ATS gives back. See current initiatives, read impact stories, and find ways to get involved."},
+    {target:'[data-nav="directory"]',place:"left",title:"Directory — FAQs & people",
+      body:"Two things live here: company FAQs for common questions, and the employee directory to look up any coworker by name."},
+    {target:"#tiles",title:"Quick Links — your everyday tools",
+      body:"These tiles are the things people open most: Submit Kudos, Safety Forms, Payroll, Expense Request, the Handbook, BuildOps, Suggestions, and the Employee Directory. One click, no digging."},
+    {target:"#cols",title:"COO Corner & Company Highlights",
+      body:"Updates straight from leadership (COO Corner) and company news (Company Highlights). Skim these now and then so nothing catches you off guard."},
+    {target:"#events",place:"left",title:"Upcoming Events",
+      body:"Holidays, the Giants appreciation game, intern day — what's coming up on the company calendar."},
+    {target:"#recog",title:"Employee Recognition",
+      body:"The Kudos wall celebrates great work across ATS. See someone go above and beyond? Use the Submit Kudos tile up top to add your own."},
+    {target:null,kind:"finish",eyebrow:"You're set",title:"That's the whole hub 🎉",
+      body:"A few habits that make it click:",
+      list:["Start at Home — the logo always brings you back","Resources for any official policy or document","Quick Links for the tools you open daily","Bookmark ATS Connect in your browser"]}
+  ];
+
+  let i=0;
+  const blocker=document.getElementById('blocker'),spot=document.getElementById('spot'),tip=document.getElementById('tip');
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches, contentCount=steps.length-2;
+  window.startTour=function(){i=0;blocker.style.display='block';render();};
+  window.endTour=function(){blocker.style.display='none';spot.style.display='none';tip.style.display='none';document.removeEventListener('keydown',onKey);};
+  window.__next=function(){if(i<steps.length-1){i++;render();}else{endTour();}};
+  window.__back=function(){if(i>0){i--;render();}};
+  function dotsHtml(){let d='<div class="dots">';for(let k=0;k<steps.length;k++)d+='<i class="'+(k===i?'on':'')+'"></i>';return d+'</div>';}
+  function controls(){const last=i===steps.length-1,first=i===0;return '<div class="foot">'+dotsHtml()+'<div class="nav">'+(first?'':'<button class="tbtn" onclick="__back()">Back</button>')+'<button class="tbtn go" onclick="__next()">'+(last?'Done':'Next')+'</button></div></div>';}
+  function render(){
+    const s=steps[i];document.addEventListener('keydown',onKey);
+    if(!s.target){
+      tip.classList.add('center');spot.style.display='none';
+      let html='<button class="skip" onclick="endTour()" aria-label="Close tour">✕</button><div class="emoji">'+(s.kind==='finish'?'🎉':'👋')+'</div><div class="step">'+(s.eyebrow||'')+'</div><h3>'+s.title+'</h3><p>'+s.body+'</p>';
+      if(s.list){html+='<ul class="checklist">';s.list.forEach(x=>html+='<li><span class="tick">✓</span>'+x+'</li>');html+='</ul>';}
+      html+=controls();tip.innerHTML=html;tip.style.display='block';return;
+    }
+    tip.classList.remove('center');
+    const el=document.querySelector(s.target);if(!el){window.__next();return;}
+    el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center',inline:'center'});
+    setTimeout(()=>position(el,s),reduce?0:300);
+  }
+  function position(el,s){
+    const r=el.getBoundingClientRect(),pad=8;
+    spot.style.display='block';spot.style.top=(r.top+scrollY-pad)+'px';spot.style.left=(r.left+scrollX-pad)+'px';spot.style.width=(r.width+pad*2)+'px';spot.style.height=(r.height+pad*2)+'px';
+    tip.innerHTML='<button class="skip" onclick="endTour()" aria-label="Close tour">✕</button><div class="arrow" id="arrow"></div><div class="step">Step '+i+' of '+contentCount+'</div><h3>'+s.title+'</h3><p>'+s.body+'</p>'+controls();
+    tip.style.display='block';
+    const tipW=tip.offsetWidth,tipH=tip.offsetHeight,vw=innerWidth,vh=innerHeight,a=document.getElementById('arrow'),place=s.place||'below';
+    let tTop,tLeft,side;const spaceBelow=vh-r.bottom;
+    if(place==='left'||place==='right'){
+      tTop=r.top+scrollY+r.height/2-tipH/2;
+      if(place==='left'){tLeft=r.left+scrollX-tipW-16;side='r';}else{tLeft=r.right+scrollX+16;side='l';}
+      if(tLeft<scrollX+8||tLeft+tipW>scrollX+vw-8){tTop=r.bottom+scrollY+16;side='t';tLeft=r.left+scrollX+r.width/2-tipW/2;}
+    }else if(spaceBelow>tipH+30||place==='below'){tTop=r.bottom+scrollY+16;side='t';tLeft=r.left+scrollX+r.width/2-tipW/2;}
+    else{tTop=r.top+scrollY-tipH-16;side='b';tLeft=r.left+scrollX+r.width/2-tipW/2;}
+    tLeft=Math.max(scrollX+10,Math.min(tLeft,scrollX+vw-tipW-10));
+    tip.style.left=tLeft+'px';tip.style.top=Math.max(scrollY+10,tTop)+'px';
+    if(a){
+      if(side==='t'){a.style.top='-7px';a.style.left=Math.max(14,Math.min(r.left+scrollX+r.width/2-tLeft-7,tipW-28))+'px';}
+      else if(side==='b'){a.style.bottom='-7px';a.style.top='auto';a.style.left=Math.max(14,Math.min(r.left+scrollX+r.width/2-tLeft-7,tipW-28))+'px';}
+      else if(side==='r'){a.style.right='-7px';a.style.left='auto';a.style.top=(tipH/2-7)+'px';}
+      else if(side==='l'){a.style.left='-7px';a.style.top=(tipH/2-7)+'px';}
+    }
+  }
+  function onKey(e){if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')window.__next();else if(e.key==='ArrowLeft')window.__back();}
+  let rt;addEventListener('resize',()=>{if(blocker.style.display!=='block')return;clearTimeout(rt);rt=setTimeout(()=>{const s=steps[i];if(s.target){const el=document.querySelector(s.target);if(el)position(el,s);}},120);});
+})();
+</script>
+</body>
+</html>
